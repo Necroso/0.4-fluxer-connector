@@ -42,7 +42,10 @@ cmake -S "$source_path" -B "$build_path" \
     -DBUILD_CURL_EXE=OFF \
     -DBUILD_EXAMPLES=OFF \
     -DBUILD_TESTING=OFF \
+    -DBUILD_LIBCURL_DOCS=OFF \
+    -DBUILD_MISC_DOCS=OFF \
     -DENABLE_CURL_MANUAL=OFF \
+    -DCMAKE_DISABLE_FIND_PACKAGE_Perl=TRUE \
     -DCURL_USE_OPENSSL=ON \
     -DOPENSSL_INCLUDE_DIR=/usr/include \
     -DOPENSSL_SSL_LIBRARY="$openssl_library_dir/libssl.so" \
