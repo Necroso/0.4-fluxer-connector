@@ -5,6 +5,8 @@
 #include "squirrel_module.h"
 #include "fluxer_connector.h"
 
+namespace fluxerplugin
+{
 // This is a callback for when the server is initialised
 uint8_t OnInitServer()
 {
@@ -29,4 +31,5 @@ uint8_t OnPluginCommand(uint32_t commandIdentifier, const char* message)
 {
 	(void)message;
 	return HandlePluginCommand(commandIdentifier);
+}
 }

@@ -83,6 +83,10 @@ project "fluxer_connector"
     filter "system:linux"
         pic "On"
 
+        -- Prevent ELF symbol interposition with callbacks exported by other
+        -- VC:MP plugins (notably SQHost2's OnInitServer and OnFrame).
+        visibility "Hidden"
+
         -- Linux normally prefixes shared libraries with "lib". VC:MP plugins
         -- use the same base filename on both supported operating systems.
         targetprefix ""

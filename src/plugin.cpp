@@ -15,8 +15,10 @@
 #define EXPORT __attribute__((visibility("default")))
 #endif
 
+namespace fluxerplugin
+{
 PluginFuncs* PluginFunctions = nullptr;
-PluginInfo* PluginInformation = nullptr;
+}
 
 namespace
 {
@@ -39,14 +41,13 @@ extern "C" EXPORT unsigned int VcmpPluginInit(PluginFuncs* pluginFuncs, PluginCa
 	std::memcpy(pluginInfo->name, kPluginName, std::min(sizeof(kPluginName) - 1, sizeof(pluginInfo->name) - 1));
 	
 	// For callbacks important stuff..
-	PluginFunctions = pluginFuncs;
-	PluginInformation = pluginInfo;
+	fluxerplugin::PluginFunctions = pluginFuncs;
 
 	// When adding a callback you will need to add it here
-	pluginCalls->OnServerInitialise = OnInitServer;
-	pluginCalls->OnServerShutdown = OnServerShutdown;
-	pluginCalls->OnServerFrame = OnFrame;
-	pluginCalls->OnPluginCommand = OnPluginCommand;
+	pluginCalls->OnServerInitialise = fluxerplugin::OnInitServer;
+	pluginCalls->OnServerShutdown = fluxerplugin::OnServerShutdown;
+	pluginCalls->OnServerFrame = fluxerplugin::OnFrame;
+	pluginCalls->OnPluginCommand = fluxerplugin::OnPluginCommand;
 
 	return 1; // returns 1 (bool,true) which means success for the server, otherwise for failure.
 }

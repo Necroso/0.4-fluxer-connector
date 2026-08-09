@@ -1,5 +1,6 @@
 #include "squirrel_module.h"
 
+#include "callbacks.h"
 #include "console_log.h"
 #include "fluxer_connector.h"
 #include "vcmp/plugin_api.h"
@@ -14,8 +15,6 @@ extern "C"
 #include <cstdio>
 #include <limits>
 #include <string>
-
-extern PluginFuncs* PluginFunctions;
 
 namespace
 {
@@ -410,6 +409,8 @@ void CallStringHandler(const char* name, const std::string& value)
 }
 }
 
+namespace fluxerplugin
+{
 bool AttachToSquirrel()
 {
     if (!PluginFunctions) return false;
@@ -493,4 +494,5 @@ uint8_t HandlePluginCommand(uint32_t commandIdentifier)
     if (commandIdentifier == kSquirrelLoadedCommand)
         return AttachToSquirrel() ? 1 : 0;
     return 1;
+}
 }
